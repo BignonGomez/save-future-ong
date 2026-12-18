@@ -419,7 +419,7 @@ def article_card(a, heading="h3"):
     return f'''<article class="card" data-category="{a["category_slug"]}">
             <img class="media" src="{src}"{ss} width="{w}" height="{h}" loading="lazy" decoding="async" alt="{html.escape(a["image_alt"], quote=True)}">
             <p class="category">{a["category"]} · <time datetime="{a["date"]}">{fr_date(a["date"])}</time></p>
-            <{heading} class="title-cond card__title" style="font-size: 24px"><a href="{a["slug"]}.html">{a["title"]}</a></{heading}>
+            <{heading} class="title-cond card__title"><a href="{a["slug"]}.html">{a["title"]}</a></{heading}>
             <p class="text">{a["excerpt"]}</p>
             <a class="link" href="{a["slug"]}.html" aria-label="Lire l’article : {html.escape(a["title"], quote=True)}">Lire l’article ›</a>
           </article>'''
