@@ -351,6 +351,8 @@ COOKIE_UI = '''<div class="cookie-banner" role="region" aria-label="Gestion des 
 
 
 def render_page(meta, body, active):
+    # Cadre autour des photos de cartes : permet le zoom au survol sans déborder
+    body = re.sub(r'(<img [^>]*class="media"[^>]*>)', r'<div class="media-wrap">\1</div>', body)
     title = meta["title"]
     full_title = f'{title} – {SITE["full_name"]}' if meta["slug"] != "index" else meta.get("seo_title", title)
     desc = html.escape(meta.get("description", ""), quote=True)
@@ -385,6 +387,7 @@ def render_page(meta, body, active):
 <html lang="fr">
 <head>
   <meta charset="utf-8">
+  <script>document.documentElement.classList.add("js")</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{html.escape(full_title)}</title>
   <meta name="description" content="{desc}">{robots}

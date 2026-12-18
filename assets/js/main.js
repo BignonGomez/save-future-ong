@@ -528,4 +528,70 @@
   });
   document.addEventListener('sf:consent', refreshConsentUI);
   refreshConsentUI();
+
+  /* ======================================================================
+     DYNAMISME : apparition au défilement, progression, retour en haut
+     ====================================================================== */
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 1. Apparition progressive des blocs quand ils entrent à l'écran
+  var revealSel = [
+    'main .h2', 'main .big-title', 'main .rule', 'main .mission-lead', 'main .eyebrow',
+    '.card', '.tile', '.value-card', '.step-card', '.team-card', '.impact__item',
+    '.two-col > *', '.timeline li', '.gallery__fig', '.cta-band', '.split > *',
+    '.don-cta__copy', '.don-cta__actions', '.chips li', '.faq details', '.prose > *',
+    '.newsletter .container > *', '.terrain__intro', '.info-list li'
+  ].join(',');
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll(revealSel)).filter(function (el) {
+    return !el.closest('.hero, .page-hero, .site-header, .cookie-banner, .cookie-modal, [data-slider]');
+  });
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    revealEls.forEach(function (el) {
+      el.classList.add('reveal');
+      // Décalage en cascade entre éléments voisins (cartes d'une même grille)
+      var sibs = el.parentElement ? Array.prototype.filter.call(el.parentElement.children, function (c) { return c.matches(revealSel); }) : [];
+      var i = sibs.indexOf(el);
+      if (i > 0) el.style.setProperty('--reveal-delay', Math.min(i, 5) * 0.1 + 's');
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    revealEls.forEach(function (el) { io.observe(el); });
+    window.addEventListener('beforeprint', function () {
+      revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+    });
+  }
+
+  // 2. Barre de progression de lecture + bouton « retour en haut »
+  var bar = document.createElement('div');
+  bar.className = 'scroll-progress';
+  bar.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(bar);
+
+  var toTop = document.createElement('button');
+  toTop.type = 'button';
+  toTop.className = 'to-top';
+  toTop.setAttribute('aria-label', 'Revenir en haut de la page');
+  toTop.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+  toTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    var skip = document.querySelector('.skip-link');
+    if (skip) skip.focus({ preventScroll: true });
+  });
+  document.body.appendChild(toTop);
+
+  var ticking = false;
+  var onScrollFx = function () {
+    ticking = false;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var p = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+    bar.style.transform = 'scaleX(' + p + ')';
+    toTop.classList.toggle('is-shown', window.scrollY > window.innerHeight * 0.8);
+  };
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(onScrollFx); }
+  }, { passive: true });
+  onScrollFx();
 })();

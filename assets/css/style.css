@@ -480,3 +480,62 @@ button { cursor: pointer; }
   .don-cta__actions { align-items: flex-start; }
 }
 @media (max-width: 420px) { .don-cta__btn { width: 100%; justify-content: center; padding: 18px 24px; font-size: 22px; } .don-cta__actions { width: 100%; } }
+
+/* ==========================================================================
+   DYNAMISME : apparitions, survols, retour en haut
+   (tout est désactivé si le visiteur demande moins d'animations)
+   ========================================================================== */
+
+/* Apparition au défilement : seulement si le JS est actif (classe js sur <html>) */
+.js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--reveal-delay, 0s); }
+.js .reveal.is-visible { opacity: 1; transform: none; }
+
+/* Bandeau d'accueil : entrée du titre, du texte et des boutons */
+@keyframes fade-up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes draw-line { from { stroke-dashoffset: 320; } to { stroke-dashoffset: 0; } }
+@keyframes hero-zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+.hero__title { animation: fade-up .8s .1s both; }
+.hero__lead  { animation: fade-up .8s .3s both; }
+.hero__ctas  { animation: fade-up .8s .5s both; }
+.hero__title em svg path { stroke-dasharray: 320; animation: draw-line 1s 1s both ease-out; }
+.hero__img, .page-hero__img { animation: hero-zoom 6s ease-out both; }
+.page-hero__copy, .breadcrumb { animation: fade-up .8s .15s both; }
+
+/* Photos des cartes : léger zoom au survol */
+.media-wrap { width: 100%; overflow: hidden; background: var(--navy); }
+.media-wrap .media { display: block; transition: transform .6s cubic-bezier(.2,.7,.2,1), filter .3s; }
+.card:hover .media-wrap .media { transform: scale(1.06); }
+
+/* Boutons et liens : petit soulèvement et flèche qui avance */
+.btn { transition: background .15s ease, transform .2s ease, box-shadow .2s ease; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(3,31,63,.22); }
+.btn:active { transform: none; box-shadow: none; }
+.link { transition: color .15s, letter-spacing .2s; }
+.link:hover { letter-spacing: .01em; }
+.value-card, .impact__item, .team-card { transition: transform .25s ease, box-shadow .25s ease; }
+.value-card:hover, .impact__item:hover { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(3,31,63,.12); }
+.tile__box img { transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.tile:hover .tile__box img { transform: scale(1.08) rotate(-1deg); }
+
+/* Barre de progression de lecture (en haut de l'écran) */
+.scroll-progress { position: fixed; top: 0; left: 0; z-index: 200; height: 3px; width: 100%; background: var(--lime); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; }
+
+/* Bouton « retour en haut » */
+.to-top {
+  position: fixed; right: 24px; bottom: 24px; z-index: 90; display: grid; place-items: center;
+  width: 52px; height: 52px; border: 0; border-radius: 50%; background: var(--lime); color: var(--navy);
+  box-shadow: 0 8px 22px rgba(3,31,63,.3); cursor: pointer;
+  opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .25s, transform .25s, visibility .25s, background .15s;
+}
+.to-top.is-shown { opacity: 1; visibility: visible; transform: none; }
+.to-top:hover { background: var(--lime-hover); transform: translateY(-3px); }
+.to-top:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+@media (max-width: 700px) { .to-top { right: 16px; bottom: 16px; width: 46px; height: 46px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .hero__title, .hero__lead, .hero__ctas, .hero__title em svg path, .hero__img, .page-hero__img, .page-hero__copy, .breadcrumb { animation: none; }
+  .btn:hover, .value-card:hover, .impact__item:hover, .to-top:hover,
+  .card:hover .media-wrap .media, .tile:hover .tile__box img { transform: none; }
+  .scroll-progress { display: none; }
+}
