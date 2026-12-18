@@ -161,7 +161,7 @@ def render_header(active):
     return f'''<header class="site-header" data-site-header>
      <div class="site-header__inner">
       <a class="site-header__logo" href="index.html" aria-label="Save Future – Accueil">
-        <img src="assets/img/logo-save-future-clair.png" width="564" height="374" alt="Save Future – Save the next Generation">
+        <img src="assets/img/logo-save-future.png" width="282" height="187" alt="Save Future – Save the next Generation">
       </a>
       <div class="site-header__right">
         <nav class="nav" id="nav-principale" aria-label="Navigation principale">
@@ -172,7 +172,7 @@ def render_header(active):
             {"".join(items)}
           </ul>
         </nav>
-        <a class="btn btn--navy give-btn" href="don.html">Faire un don {CHEVRON}</a>
+        <a class="btn btn--white give-btn" href="don.html">Faire un don {CHEVRON}</a>
         <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-principale" data-menu-open>
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
         </button>
@@ -199,6 +199,7 @@ def render_page_hero(meta, active):
     extra = hero.get("meta", "")
     return f'''<section class="page-hero" aria-labelledby="page-title">
     {img}
+    {render_header(active)}
     <div class="page-hero__inner">
       <nav class="breadcrumb" aria-label="Fil d’Ariane"><ol>{crumb_html}</ol></nav>
       <div class="page-hero__copy">
@@ -376,10 +377,9 @@ def render_page(meta, body, active):
             "publisher": {"@type": "Organization", "name": SITE["name"]}}, ensure_ascii=False) + "</script>"
 
     if meta["slug"] == "index":
-        content = render_header(active) + "\n\n" + body
+        content = body.replace("{{HEADER}}", render_header(active))
     else:
-        content = (render_header(active) + "\n\n  " + render_page_hero(meta, active) +
-                   "\n\n  <main id=\"contenu\" tabindex=\"-1\">\n" + body + "\n  </main>")
+        content = render_page_hero(meta, active) + "\n\n  <main id=\"contenu\" tabindex=\"-1\">\n" + body + "\n  </main>"
 
     return f'''<!DOCTYPE html>
 <html lang="fr">

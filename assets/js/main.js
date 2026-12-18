@@ -98,14 +98,6 @@
     mqMobile.addEventListener('change', function () { setMenu(false); });
   }
 
-  // Barre de menu collée en haut : ombre et logo réduit après défilement
-  var siteHeader = $('[data-site-header]');
-  if (siteHeader) {
-    var onScroll = function () { siteHeader.classList.toggle('is-scrolled', window.scrollY > 10); };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-  }
-
   /* ======================================================================
      2. CARROUSEL
      ====================================================================== */

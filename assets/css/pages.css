@@ -4,13 +4,13 @@
    ========================================================================== */
 
 /* ---------- En-tête de page intérieure ---------- */
-.page-hero { position: relative; overflow: hidden; min-height: 400px; background: var(--navy); color: var(--white); }
+.page-hero { position: relative; overflow: hidden; min-height: 500px; background: var(--navy); color: var(--white); }
 .page-hero__img { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; }
 .page-hero::after {
   content: ""; position: absolute; inset: 0; z-index: 2;
   background: linear-gradient(90deg, rgba(3,31,63,.96) 0%, rgba(3,31,63,.88) 34%, rgba(3,31,63,.45) 70%, rgba(3,31,63,.2) 100%);
 }
-.page-hero__inner { position: relative; z-index: 3; max-width: var(--max); margin: 0 auto; padding: 48px var(--pad-x) 64px; }
+.page-hero__inner { position: relative; z-index: 3; max-width: var(--max); margin: 0 auto; padding: 32px var(--pad-x) 64px; }
 .page-hero__copy { max-width: 720px; }
 .page-hero h1 { margin: 10px 0 0; font-family: var(--font-serif); font-weight: 700; font-size: 56px; line-height: 1.12; letter-spacing: -.3px; text-wrap: balance; }
 .page-hero__lead { margin: 22px 0 0; font-weight: 600; font-size: 20px; line-height: 1.5; max-width: 640px; }
@@ -337,8 +337,7 @@ textarea.input { min-height: 150px; resize: vertical; line-height: 1.5; }
 
 @media (max-width: 1180px) { .nav :focus-visible { outline-color: var(--lime); } }
 /* Rubrique active du menu */
-.nav__item[data-active] > .nav__link { text-decoration: underline; text-decoration-color: var(--lime-dark, #8db600); text-decoration-thickness: 4px; text-underline-offset: 10px; }
-@media (max-width: 1180px) { .nav__item[data-active] > .nav__link { text-decoration-color: var(--lime); } }
+.nav__item[data-active] > .nav__link { text-decoration: underline; text-decoration-color: var(--lime); text-decoration-thickness: 4px; text-underline-offset: 10px; }
 
 /* Coordonnées du pied de page */
 .footer-contact { display: flex; flex-direction: column; gap: 6px; margin-top: 22px; font-style: normal; font-size: 17px; line-height: 1.4; color: #dbe6f3; }
