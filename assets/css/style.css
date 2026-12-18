@@ -458,3 +458,23 @@ button { cursor: pointer; }
 @media (min-width: 1181px) {
   .site-header .nav__link { text-shadow: 0 1px 3px rgba(3,31,63,.9), 0 0 14px rgba(3,31,63,.75); }
 }
+
+/* Accueil : appel au don (le formulaire est sur la page don.html) */
+.don-cta { display: flex; align-items: center; justify-content: space-between; gap: 48px; padding-top: 72px; padding-bottom: 72px; }
+.don-cta__copy { max-width: 720px; }
+.don-cta__copy h2 { margin: 0 0 18px; font-family: var(--font-cond); font-weight: 700; font-size: 56px; line-height: 1.1; }
+.don-cta__copy p { margin: 0 0 22px; font-size: 19px; line-height: 1.55; }
+.don-cta__ways { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.don-cta__ways li { padding: 6px 14px; border: 1px solid rgba(255,255,255,.4); border-radius: 999px; font-weight: 600; font-size: 16px; }
+.don-cta__actions { display: flex; flex-direction: column; align-items: center; gap: 18px; flex: none; }
+.don-cta__btn { display: inline-flex; align-items: center; gap: 12px; padding: 22px 44px; font-size: 26px; }
+.don-cta__btn svg { transition: transform .2s ease; }
+.don-cta__btn:hover svg { transform: translateX(4px); }
+.don-cta__other { font-family: var(--font-cond); font-weight: 700; font-size: 22px; color: var(--white); }
+.don-cta__other:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 900px) {
+  .don-cta { flex-direction: column; align-items: flex-start; gap: 32px; padding-top: 56px; padding-bottom: 56px; }
+  .don-cta__copy h2 { font-size: 42px; }
+  .don-cta__actions { align-items: flex-start; }
+}
+@media (max-width: 420px) { .don-cta__btn { width: 100%; justify-content: center; padding: 18px 24px; font-size: 22px; } .don-cta__actions { width: 100%; } }
