@@ -11,33 +11,20 @@
 
   /* ---------- Configuration ---------- */
   var CONFIG = {
-    currency: 'F CFA',
-    minAmount: 500,
     /*
-     * MODE MAQUETTE : true = les formulaires et le don sont simulés (rien n'est envoyé).
+     * MODE MAQUETTE : true = les formulaires (dont la proposition de don) sont simulés (rien n'est envoyé).
      * Mettre false une fois les points d'intégration ci-dessous configurés.
      */
     demo: true,
     /*
-     * Envoi des formulaires (contact, bénévolat, lettre d'information).
+     * Envoi des formulaires (contact, don, bénévolat, lettre d'information).
      * Ex. service Formspree / Getform / votre API : 'https://formspree.io/f/xxxxxx'
      */
     formEndpoint: '',
-    /*
-     * Paiement des dons : brancher le prestataire (FedaPay, CinetPay, KkiaPay, Stripe…).
-     * Reçoit les données du don, renvoie une Promise. Exemple :
-     *   return fetch('/api/dons', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(don) })
-     *     .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
-     *     .then(function (res) { window.location.href = res.payment_url; });
-     */
-    processDonation: null
   };
 
   var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
   var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
-  var formatAmount = function (n) {
-    return Number(n).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, ' ') + ' ' + CONFIG.currency;
-  };
   var params = new URLSearchParams(window.location.search);
 
   /* ======================================================================
@@ -161,146 +148,26 @@
   });
 
   /* ======================================================================
-     3. FORMULAIRE DE DON (4 étapes)
+     3. FORMULAIRE DE DON (proposition de don, sans montant)
+     Le champ « Nom de la structure » n'apparaît (et n'est obligatoire)
+     que pour une entreprise ou une association. L'envoi est géré par
+     les formulaires génériques ci-dessous (data-form="don").
      ====================================================================== */
-  (function () {
-    var form = $('#don-form');
-    if (!form) return;
-
-    var LABELS = { 1: 'Montant', 2: 'Vos coordonnées', 3: 'Récapitulatif', 4: 'Merci' };
-    var bars = $$('.progress i', form);
-    var customWrap = $('.custom-amount', form);
-    var customInput = $('#montant-libre');
-    var state = { amount: 10000, custom: false, method: null, step: 1 };
-
-    function goTo(step) {
-      state.step = step;
-      $$('.don-step', form).forEach(function (el) { el.hidden = Number(el.dataset.step) !== step; });
-      bars.forEach(function (b, i) { b.classList.toggle('is-done', i < step); });
-      $('[data-step-num]', form).textContent = step;
-      $('[data-step-num-sr]', form).textContent = step;
-      $('[data-step-label]', form).textContent = LABELS[step];
-      $$('[data-error]', form).forEach(function (el) { el.textContent = ''; });
-      if (step > 1) {
-        var target = $('.don-step[data-step="' + step + '"] input, .don-step[data-step="' + step + '"] button', form);
-        if (target) target.focus({ preventScroll: true });
-        form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-    }
-    function showError(step, msg) {
-      var el = $('.don-step[data-step="' + step + '"] [data-error]', form);
-      if (el) el.textContent = msg;
-    }
-
-    $$('.amount-btn', form).forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        $$('.amount-btn', form).forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
-        btn.setAttribute('aria-pressed', 'true');
-        state.custom = btn.dataset.amount === 'autre';
-        customWrap.classList.toggle('is-visible', state.custom);
-        if (state.custom) customInput.focus(); else state.amount = Number(btn.dataset.amount);
-        showError(1, '');
+  $$('form[data-form="don"]').forEach(function (form) {
+    var conditional = $$('[data-show-if-profil]', form);
+    var sync = function () {
+      var checked = $('input[name="profil"]:checked', form);
+      var profil = checked ? checked.value : '';
+      conditional.forEach(function (field) {
+        var show = field.dataset.showIfProfil.split(' ').indexOf(profil) !== -1;
+        field.hidden = !show;
+        var input = $('input, select, textarea', field);
+        if (input) { input.required = show; if (!show) input.removeAttribute('aria-invalid'); }
       });
-    });
-
-    function currentAmount() {
-      if (!state.custom) return state.amount;
-      var v = Math.round(Number(customInput.value));
-      return isFinite(v) ? v : 0;
-    }
-
-    $$('.pay-btn', form).forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var amount = currentAmount();
-        if (!amount || amount < CONFIG.minAmount) {
-          customInput.setAttribute('aria-invalid', 'true');
-          showError(1, 'Veuillez saisir un montant d’au moins ' + formatAmount(CONFIG.minAmount) + '.');
-          if (state.custom) customInput.focus();
-          return;
-        }
-        customInput.removeAttribute('aria-invalid');
-        state.method = btn.dataset.method;
-        $('[data-phone-hint]', form).hidden = state.method !== 'mobile-money';
-        goTo(2);
-      });
-    });
-
-    $('[data-next-step]', form).addEventListener('click', function () {
-      var firstInvalid = null;
-      ['prenom', 'nom', 'email'].forEach(function (n) {
-        var f = form.elements[n];
-        var ok = f.value.trim() !== '' && f.checkValidity();
-        f.setAttribute('aria-invalid', String(!ok));
-        if (!ok && !firstInvalid) firstInvalid = f;
-      });
-      var tel = form.elements.telephone;
-      var telOk = state.method !== 'mobile-money' || /^\+?[0-9 ()-]{8,}$/.test(tel.value.trim());
-      tel.setAttribute('aria-invalid', String(!telOk));
-      if (!telOk && !firstInvalid) firstInvalid = tel;
-      if (firstInvalid) {
-        showError(2, 'Merci de compléter correctement les champs obligatoires.');
-        firstInvalid.focus();
-        return;
-      }
-      buildRecap();
-      goTo(3);
-    });
-
-    function buildRecap() {
-      var freq = form.elements.frequence.value === 'mensuel' ? 'Mensuel' : 'Ponctuel';
-      var rows = [
-        ['Type de don', freq],
-        ['Montant', formatAmount(currentAmount()) + (freq === 'Mensuel' ? ' / mois' : '')],
-        ['Paiement', state.method === 'carte' ? 'Carte bancaire' : 'Mobile Money'],
-        ['Donateur', form.elements.prenom.value.trim() + ' ' + form.elements.nom.value.trim()],
-        ['E-mail', form.elements.email.value.trim()]
-      ];
-      var dl = $('[data-recap]', form);
-      dl.innerHTML = '';
-      rows.forEach(function (r) {
-        var div = document.createElement('div');
-        var dt = document.createElement('dt'); dt.textContent = r[0];
-        var dd = document.createElement('dd'); dd.textContent = r[1];
-        div.appendChild(dt); div.appendChild(dd); dl.appendChild(div);
-      });
-    }
-
-    $$('[data-back]', form).forEach(function (b) {
-      b.addEventListener('click', function () { goTo(state.step - 1); });
-    });
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (state.step !== 3) return;
-      var don = {
-        frequence: form.elements.frequence.value, montant: currentAmount(), devise: 'XOF',
-        moyen_paiement: state.method, prenom: form.elements.prenom.value.trim(),
-        nom: form.elements.nom.value.trim(), email: form.elements.email.value.trim(),
-        telephone: form.elements.telephone.value.trim(), pays: form.elements.pays.value,
-        newsletter: form.elements.newsletter.checked
-      };
-      var handler = CONFIG.processDonation;
-      if (typeof handler !== 'function') {
-        if (!CONFIG.demo) {
-          showError(3, 'Le paiement en ligne sera bientôt disponible. En attendant, contactez-nous à savefuture24@gmail.com pour faire votre don.');
-          return;
-        }
-        handler = function () { return new Promise(function (r) { setTimeout(r, 700); }); };
-      }
-      var submit = $('[data-submit]', form);
-      submit.disabled = true;
-      submit.textContent = 'Traitement…';
-      Promise.resolve()
-        .then(function () { return handler(don); })
-        .then(function () {
-          $('[data-thanks-msg]', form).textContent = 'Merci ' + don.prenom + ' ! Un reçu vous sera envoyé à ' + don.email + '.' +
-            (CONFIG.demo && !CONFIG.processDonation ? ' (Démonstration : aucun paiement n’a été effectué.)' : '');
-          goTo(4);
-        })
-        .catch(function () { showError(3, 'Une erreur est survenue lors du paiement. Veuillez réessayer.'); })
-        .then(function () { submit.disabled = false; submit.textContent = 'Confirmer mon don'; });
-    });
-  })();
+    };
+    $$('input[name="profil"]', form).forEach(function (r) { r.addEventListener('change', sync); });
+    sync();
+  });
 
   /* ======================================================================
      4. FORMULAIRES GÉNÉRIQUES (contact, bénévolat, lettre d'information)
@@ -315,7 +182,7 @@
       error.textContent = '';
       var firstInvalid = null;
       $$('input, select, textarea', form).forEach(function (f) {
-        if (f.type === 'hidden') return;
+        if (f.type === 'hidden' || f.closest('[hidden]')) return;
         var ok = f.checkValidity() && !(f.required && f.type !== 'checkbox' && !f.value.trim());
         if (f.required || f.value) f.setAttribute('aria-invalid', String(!ok));
         if (!ok && !firstInvalid) firstInvalid = f;

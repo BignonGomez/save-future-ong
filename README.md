@@ -14,7 +14,7 @@ Version de **validation (maquette)** : les éléments entre crochets `[...]` son
 | Enjeux | `enjeux.html` (biodiversité, forêts, eau et sols, climat) |
 | Nos actions | `nos-actions.html` (5 domaines), `projets.html` (filtrable), `galerie.html` (visionneuse) |
 | Actualités | `actualites.html` (filtrable) + 6 articles `article-*.html` |
-| Agir | `agir.html`, `benevolat.html` (formulaire), `don.html` (formulaire en 4 étapes, FAQ) |
+| Agir | `agir.html`, `benevolat.html` (formulaire), `don.html` (formulaire de proposition de don, sans montant, FAQ) |
 | Légal | `mentions-legales.html`, `confidentialite.html` (données personnelles et cookies), `accessibilite.html` |
 | Utilitaires | `recherche.html` (recherche interne), `404.html`, `sitemap.xml`, `robots.txt` |
 
@@ -50,8 +50,7 @@ Pour ajouter un article, il suffit de créer un fichier dans `_src/articles/` su
 
 1. Dans `build.py` : `SITE["url"]` (domaine définitif) et `SITE["maquette"] = False` (autorise l’indexation par les moteurs de recherche).
 2. Dans `assets/js/main.js` : `CONFIG.demo = false`, puis renseigner
-   - `CONFIG.formEndpoint` pour les formulaires (ex. Formspree, Getform ou API maison) ;
-   - `CONFIG.processDonation` pour le paiement (FedaPay, CinetPay, KkiaPay, Stripe…). La clé secrète du prestataire doit rester côté serveur.
+   - `CONFIG.formEndpoint` pour les formulaires, y compris les propositions de don (ex. Formspree, Getform ou API maison). Le champ `_formulaire` vaut `don`, `contact`, etc.
 3. Compléter les `[...]` : adresse précise à Abomey-Calavi, n° d’enregistrement, mention fiscale des dons, IBAN, équipe, partenaires, historique, liens des réseaux sociaux, PDF des rapports.
 4. Faire relire les pages légales (mentions, confidentialité) au regard de la législation applicable.
 

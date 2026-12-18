@@ -343,3 +343,28 @@ textarea.input { min-height: 150px; resize: vertical; line-height: 1.5; }
 .footer-contact { display: flex; flex-direction: column; gap: 6px; margin-top: 22px; font-style: normal; font-size: 17px; line-height: 1.4; color: #dbe6f3; }
 .footer-contact a { color: var(--white); font-weight: 600; }
 .footer-contact a:hover { text-decoration: underline; }
+
+/* ---------- Don : formulaire de proposition (sans montant) ---------- */
+.don-card--form { flex: 0 0 600px; padding: 32px 30px; }
+.don-card--form .form-success { margin-top: 16px; }
+.don-card--form .req-note { margin-bottom: 22px; }
+.radio-row { grid-template-columns: repeat(3, auto); justify-content: start; gap: 8px 24px; }
+.radio-row input[type="radio"] { accent-color: var(--blue); width: 18px; height: 18px; }
+.radio-row label { font-size: 16px; }
+.don-card__submit { width: 100%; justify-content: center; }
+.don-card--form textarea.input { min-height: 110px; }
+.don-steps__title { margin: 32px 0 14px; font-family: var(--font-cond); font-weight: 700; font-size: 26px; }
+.don-steps { counter-reset: dstep; list-style: none; margin: 0; padding: 0; }
+.don-steps li { counter-increment: dstep; position: relative; padding: 0 0 18px 52px; font-size: 17px; line-height: 1.5; max-width: 560px; }
+.don-steps li::before {
+  content: counter(dstep); position: absolute; left: 0; top: -2px; display: grid; place-items: center;
+  width: 36px; height: 36px; border-radius: 50%; background: var(--lime); color: var(--navy);
+  font-family: var(--font-cond); font-weight: 700; font-size: 19px;
+}
+.impact__amount { font-size: 34px; }
+@media (max-width: 1100px) { .don-card--form { flex: none; width: 100%; max-width: 680px; } }
+@media (max-width: 700px) {
+  .don-card--form { padding: 24px 18px; }
+  .radio-row { grid-template-columns: 1fr; }
+}
+.form-field[hidden] { display: none !important; }

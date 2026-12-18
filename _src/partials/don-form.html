@@ -1,78 +1,68 @@
-        <!-- Formulaire de don en 4 étapes -->
-        <form class="don-card" id="don-form" novalidate aria-labelledby="don-step-title">
-          <div class="progress" aria-hidden="true"><i class="is-done"></i><i></i><i></i><i></i></div>
-          <p class="step-title" id="don-step-title"><span class="step-num" data-step-num aria-hidden="true">1</span><span class="visually-hidden">Étape <span data-step-num-sr>1</span> sur 4 : </span><span data-step-label>Montant</span></p>
-
-          <!-- Étape 1 : montant -->
-          <div class="don-step" data-step="1">
-            <fieldset class="don-fieldset">
-              <legend>Choisissez le type de don *</legend>
-              <label class="freq"><span class="freq__main"><input type="radio" name="frequence" value="ponctuel">Ponctuel</span></label>
-              <label class="freq"><span class="freq__main"><input type="radio" name="frequence" value="mensuel" checked>Mensuel</span>
-                <span class="freq__desc">Un don mensuel nous aide à répondre aux besoins urgents et à planifier nos actions.</span></label>
+        <!-- Formulaire de promesse de don (aucun montant affiché : l'équipe recontacte le donateur) -->
+        <div class="don-card don-card--form">
+          <h2 class="title-cond" id="t-don-form" style="margin:0 0 6px">Je souhaite faire un don</h2>
+          <p class="req-note">Remplissez ce formulaire : notre équipe vous recontacte pour convenir avec vous des modalités. Les champs marqués d’un * sont obligatoires.</p>
+          <form data-form="don" novalidate aria-labelledby="t-don-form">
+            <fieldset class="checkbox-group radio-row">
+              <legend>Vous êtes *</legend>
+              <label><input type="radio" name="profil" value="particulier" required checked>Un particulier</label>
+              <label><input type="radio" name="profil" value="entreprise">Une entreprise</label>
+              <label><input type="radio" name="profil" value="organisation">Une association ou institution</label>
             </fieldset>
 
-            <fieldset class="don-fieldset">
-              <legend>Choisissez ou saisissez un montant *</legend>
-              <div class="amounts">
-                <button type="button" class="amount-btn" data-amount="5000" aria-pressed="false">5 000 F</button>
-                <button type="button" class="amount-btn" data-amount="10000" aria-pressed="true">10 000 F</button>
-                <button type="button" class="amount-btn" data-amount="25000" aria-pressed="false">25 000 F</button>
-                <button type="button" class="amount-btn" data-amount="autre" aria-pressed="false">Autre</button>
-              </div>
-              <div class="custom-amount">
-                <label class="visually-hidden" for="montant-libre">Montant libre en francs CFA</label>
-                <input class="input" id="montant-libre" type="number" inputmode="numeric" min="500" step="100" placeholder="Saisissez un montant">
-                <span>F CFA</span>
-              </div>
-            </fieldset>
-
-            <label class="check"><input type="checkbox" name="newsletter" checked>Inscrivez-vous aux e-mails de Save Future pour rester informé et agir pour la nature.</label>
-
-            <p class="form-error" role="alert" data-error></p>
-            <div class="field-label">Choisissez un moyen de paiement *</div>
-            <div class="pay-methods">
-              <button type="button" class="pay-btn" data-method="carte">Carte bancaire</button>
-              <button type="button" class="pay-btn" data-method="mobile-money">Mobile Money</button>
-            </div>
-          </div>
-
-          <!-- Étape 2 : coordonnées -->
-          <div class="don-step" data-step="2" hidden>
-            <div class="form-row">
-              <label class="form-field">Prénom *<input class="input" name="prenom" autocomplete="given-name" required></label>
+            <div class="form-grid">
               <label class="form-field">Nom *<input class="input" name="nom" autocomplete="family-name" required></label>
-            </div>
-            <label class="form-field">Adresse e-mail *<input class="input" type="email" name="email" autocomplete="email" required></label>
-            <label class="form-field">Téléphone <span data-phone-hint style="font-weight:500">(requis pour Mobile Money)</span><input class="input" type="tel" name="telephone" autocomplete="tel" placeholder="+229 ..."></label>
-            <label class="form-field">Pays
-              <select class="input" name="pays" autocomplete="country-name">
-                <option>Bénin</option><option>Burkina Faso</option><option>Cameroun</option><option>Côte d’Ivoire</option>
-                <option>Mali</option><option>Niger</option><option>Sénégal</option><option>Togo</option><option>France</option><option>Autre</option>
-              </select>
-            </label>
-            <p class="form-error" role="alert" data-error></p>
-            <div class="step-actions">
-              <button type="button" class="btn btn--ghost" data-back>Retour</button>
-              <button type="button" class="btn btn--blue" data-next-step>Continuer</button>
-            </div>
-          </div>
+              <label class="form-field">Prénom(s) *<input class="input" name="prenoms" autocomplete="given-name" required></label>
+              <label class="form-field full" data-show-if-profil="entreprise organisation" hidden>Nom de la structure *<input class="input" name="structure" autocomplete="organization"></label>
+              <label class="form-field">Adresse e-mail *<input class="input" type="email" name="email" autocomplete="email" required></label>
+              <label class="form-field">Téléphone / WhatsApp *<input class="input" type="tel" name="telephone" autocomplete="tel" placeholder="+229 …" required></label>
+              <label class="form-field">Pays *<input class="input" name="pays" autocomplete="country-name" value="Bénin" required></label>
+              <label class="form-field">Ville<input class="input" name="ville" autocomplete="address-level2"></label>
 
-          <!-- Étape 3 : récapitulatif -->
-          <div class="don-step" data-step="3" hidden>
-            <dl class="recap" data-recap></dl>
-            <p class="text text--sm">Vous allez être redirigé vers notre prestataire de paiement sécurisé pour finaliser votre don.</p>
-            <p class="form-error" role="alert" data-error></p>
-            <div class="step-actions">
-              <button type="button" class="btn btn--ghost" data-back>Modifier</button>
-              <button type="submit" class="btn btn--blue" data-submit>Confirmer mon don</button>
+              <label class="form-field full">Nature du don *
+                <select class="input" name="nature" required>
+                  <option value="">— Choisir —</option>
+                  <option value="financier">Don financier</option>
+                  <option value="nature">Don en nature (matériel, plants, équipements…)</option>
+                  <option value="competences">Mécénat de compétences</option>
+                  <option value="partenariat">Partenariat ou parrainage d’un projet</option>
+                </select>
+              </label>
+              <label class="form-field full">Motif : à quoi souhaitez-vous contribuer ? *
+                <select class="input" name="motif" required>
+                  <option value="">— Choisir —</option>
+                  <option value="besoin">Là où le besoin est le plus grand</option>
+                  <option value="environnement">Aménagement et protection de l’environnement</option>
+                  <option value="recherche">Recherche-action-développement</option>
+                  <option value="entrepreneuriat">Entrepreneuriat écologique et écotourisme</option>
+                  <option value="climat">Climat et énergies propres</option>
+                  <option value="communautes">Communautés et autonomisation des femmes</option>
+                  <option value="projet">Un projet précis (à préciser ci-dessous)</option>
+                </select>
+              </label>
             </div>
-          </div>
 
-          <!-- Étape 4 : merci -->
-          <div class="don-step thanks" data-step="4" hidden>
-            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#0d4a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3L17 9"/></svg>
-            <h3>Merci pour votre générosité !</h3>
-            <p class="text" data-thanks-msg>Votre soutien nous permet de préserver la nature pour les générations futures.</p>
-          </div>
-        </form>
+            <fieldset class="checkbox-group radio-row">
+              <legend>Fréquence envisagée *</legend>
+              <label><input type="radio" name="frequence" value="ponctuel" required checked>Ponctuelle</label>
+              <label><input type="radio" name="frequence" value="regulier">Régulière</label>
+              <label><input type="radio" name="frequence" value="a-definir">À définir ensemble</label>
+            </fieldset>
+
+            <fieldset class="checkbox-group radio-row">
+              <legend>Comment préférez-vous être recontacté(e) ?</legend>
+              <label><input type="checkbox" name="contact" value="email" checked>E-mail</label>
+              <label><input type="checkbox" name="contact" value="telephone">Téléphone</label>
+              <label><input type="checkbox" name="contact" value="whatsapp">WhatsApp</label>
+            </fieldset>
+
+            <label class="form-field">Message ou précisions<textarea class="input" name="message" rows="4" placeholder="Projet que vous souhaitez soutenir, matériel proposé, questions…"></textarea></label>
+
+            <label class="consent"><input type="checkbox" name="anonyme"><span>Je souhaite que mon don reste anonyme (mon nom ne sera pas cité publiquement).</span></label>
+            <label class="consent"><input type="checkbox" name="rgpd" required><span>J’accepte que Save Future utilise ces informations pour traiter ma proposition de don et me recontacter. <a href="confidentialite.html">Politique de confidentialité</a> *</span></label>
+
+            <p class="form-error" role="alert" data-error></p>
+            <button class="btn btn--lime btn--md don-card__submit" type="submit">Envoyer ma proposition de don</button>
+            <p class="form-success" role="status" data-success>Merci pour votre générosité ! Votre proposition de don a bien été enregistrée. Notre équipe vous recontacte rapidement pour convenir des modalités.</p>
+          </form>
+        </div>
