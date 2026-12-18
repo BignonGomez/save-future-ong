@@ -29,7 +29,7 @@
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 120px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 body { margin: 0; font-family: var(--font-body); color: var(--ink); background: var(--white); line-height: 1.4; }
 img { max-width: 100%; display: block; }
@@ -87,7 +87,7 @@ button { cursor: pointer; }
    HERO + EN-TÊTE
    ========================================================================== */
 .hero {
-  position: relative; overflow: hidden; min-height: 760px;
+  position: relative; overflow: hidden; min-height: 640px;
   background: var(--navy); color: var(--white);
 }
 .hero__img { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right top; }
@@ -96,12 +96,21 @@ button { cursor: pointer; }
   background: linear-gradient(90deg, rgba(3,31,63,.78) 0%, rgba(3,31,63,.35) 100%);
 }
 
+/* Barre de menu blanche, collée en haut de l'écran, séparée du contenu par un trait fin */
 .site-header {
-  position: relative; z-index: 10; display: flex; align-items: center; justify-content: space-between;
-  gap: 24px; max-width: var(--max); margin: 0 auto; padding: 14px var(--pad-x);
+  position: sticky; top: 0; z-index: 100;
+  background: var(--white); color: var(--ink);
+  border-bottom: 1px solid #d9d9d9;
+  transition: box-shadow .2s ease;
+}
+.site-header.is-scrolled { box-shadow: 0 4px 18px rgba(0,0,0,.08); }
+.site-header__inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 24px; max-width: var(--max); margin: 0 auto; padding: 8px var(--pad-x);
 }
 .site-header__logo { display: inline-flex; align-items: center; }
-.site-header__logo img { height: 112px; width: auto; filter: drop-shadow(0 0 12px rgba(150,235,90,.35)) brightness(1.12); }
+.site-header__logo img { height: 88px; width: auto; transition: height .2s ease; filter: brightness(.62) saturate(1.5) contrast(1.15); }
+.site-header.is-scrolled .site-header__logo img { height: 64px; }
 .site-header__right { display: flex; align-items: center; gap: 36px; }
 
 .nav { display: flex; align-items: center; gap: 34px; font-weight: 700; font-size: 26px; }
@@ -111,15 +120,15 @@ button { cursor: pointer; }
   display: inline-flex; align-items: center; gap: 8px; padding: 10px 0; white-space: nowrap;
   background: none; border: 0; color: inherit; font-weight: 700; font-size: 26px;
 }
-.nav__link:hover { text-decoration: underline; text-underline-offset: 8px; }
+.nav__link:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
 .nav__link svg, .give-btn svg { width: 16px; height: 16px; flex: none; }
 .nav__link svg { transition: transform .2s ease; }
 .nav__item.is-open > .nav__link svg { transform: rotate(180deg); }
 
 .submenu {
-  position: absolute; top: 100%; left: -20px; min-width: 300px; margin: 0; padding: 10px 0;
+  position: absolute; top: calc(100% + 8px); left: -20px; min-width: 300px; margin: 0; padding: 10px 0;
   list-style: none; background: var(--white); color: var(--ink); border-radius: 6px;
-  box-shadow: 0 12px 32px rgba(0,0,0,.22);
+  border: 1px solid #e3e3e3; box-shadow: 0 12px 32px rgba(0,0,0,.14);
   opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .15s, transform .15s, visibility .15s;
 }
 .nav__item.is-open > .submenu { opacity: 1; visibility: visible; transform: none; }
@@ -133,10 +142,10 @@ button { cursor: pointer; }
 
 .menu-toggle {
   display: none; width: 56px; height: 56px; place-items: center; padding: 0;
-  background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,.5); border-radius: 6px;
+  background: transparent; color: var(--navy); border: 2px solid var(--navy); border-radius: 6px;
 }
 
-.hero__grid { position: relative; z-index: 3; max-width: var(--max); margin: 0 auto; padding: 28px var(--pad-x) 72px; }
+.hero__grid { position: relative; z-index: 3; max-width: var(--max); margin: 0 auto; padding: 56px var(--pad-x) 80px; }
 .hero__copy { max-width: 620px; padding-top: 40px; }
 .hero__title {
   margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: 56px;
@@ -352,13 +361,14 @@ button { cursor: pointer; }
 
 @media (max-width: 900px) {
   :root { --pad-x: 24px; }
-  .hero { min-height: 640px; }
+  .hero { min-height: 560px; }
   .hero__shade { display: block; }
   .hero__img { object-position: 70% top; }
-  .hero__grid { padding-top: 8px; padding-bottom: 64px; }
+  .hero__grid { padding-top: 24px; padding-bottom: 64px; }
   .hero__copy { max-width: 100%; }
   .hero__title { font-size: 38px; }
-  .site-header__logo img { height: 84px; }
+  .site-header__logo img { height: 68px; }
+  .site-header.is-scrolled .site-header__logo img { height: 56px; }
   .give-btn { padding: 12px 16px; font-size: 18px; }
   .menu-toggle { width: 50px; height: 50px; }
 }
@@ -368,7 +378,7 @@ button { cursor: pointer; }
   .nav, .nav__list { gap: 26px; }
   .site-header__right { gap: 28px; }
   .give-btn { padding: 14px 22px; }
-  .site-header__logo img { height: 100px; }
+  .site-header__logo img { height: 80px; }
 }
 
 /* Menu en panneau latéral (tablettes et mobiles) */
@@ -381,7 +391,7 @@ button { cursor: pointer; }
   .nav {
     position: fixed; inset: 0 0 0 auto; z-index: 50; width: min(420px, 92vw);
     flex-direction: column; align-items: stretch; gap: 0; padding: 84px 24px 32px;
-    background: var(--navy); overflow-y: auto; box-shadow: -10px 0 40px rgba(0,0,0,.4);
+    background: var(--navy); color: var(--white); overflow-y: auto; box-shadow: -10px 0 40px rgba(0,0,0,.4);
     transform: translateX(100%); transition: transform .25s ease; visibility: hidden;
   }
   .nav.is-open { transform: none; visibility: visible; }
@@ -428,12 +438,8 @@ button { cursor: pointer; }
   .give-btn svg { display: none; }
 }
 @media (max-width: 420px) {
-  .site-header__logo img { height: 64px; }
+  .site-header__logo img, .site-header.is-scrolled .site-header__logo img { height: 54px; }
   .give-btn { padding: 10px 12px; font-size: 16px; }
   .hero__title { font-size: 32px; }
 }
 
-/* Lisibilité du menu posé sur les photos d'en-tête */
-@media (min-width: 1181px) {
-  .hero .nav__link, .page-hero .nav__link { text-shadow: 0 1px 3px rgba(3,31,63,.9), 0 0 14px rgba(3,31,63,.75); }
-}

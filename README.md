@@ -52,7 +52,7 @@ Pour ajouter un article, il suffit de créer un fichier dans `_src/articles/` su
 2. Dans `assets/js/main.js` : `CONFIG.demo = false`, puis renseigner
    - `CONFIG.formEndpoint` pour les formulaires (ex. Formspree, Getform ou API maison) ;
    - `CONFIG.processDonation` pour le paiement (FedaPay, CinetPay, KkiaPay, Stripe…). La clé secrète du prestataire doit rester côté serveur.
-3. Compléter les `[...]` : adresse, téléphone, n° d’enregistrement, mention fiscale des dons, IBAN, équipe, partenaires, historique, liens des réseaux sociaux, PDF des rapports.
+3. Compléter les `[...]` : adresse précise à Abomey-Calavi, n° d’enregistrement, mention fiscale des dons, IBAN, équipe, partenaires, historique, liens des réseaux sociaux, PDF des rapports.
 4. Faire relire les pages légales (mentions, confidentialité) au regard de la législation applicable.
 
 ## Crédits

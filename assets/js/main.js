@@ -98,6 +98,14 @@
     mqMobile.addEventListener('change', function () { setMenu(false); });
   }
 
+  // Barre de menu collée en haut : ombre et logo réduit après défilement
+  var siteHeader = $('[data-site-header]');
+  if (siteHeader) {
+    var onScroll = function () { siteHeader.classList.toggle('is-scrolled', window.scrollY > 10); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
   /* ======================================================================
      2. CARROUSEL
      ====================================================================== */
@@ -255,7 +263,7 @@
       var handler = CONFIG.processDonation;
       if (typeof handler !== 'function') {
         if (!CONFIG.demo) {
-          showError(3, 'Le paiement en ligne sera bientôt disponible. En attendant, contactez-nous à contact@savefuture.org pour faire votre don.');
+          showError(3, 'Le paiement en ligne sera bientôt disponible. En attendant, contactez-nous à savefuture24@gmail.com pour faire votre don.');
           return;
         }
         handler = function () { return new Promise(function (r) { setTimeout(r, 700); }); };
@@ -317,7 +325,7 @@
 
       if (!CONFIG.formEndpoint) {
         if (CONFIG.demo) { done(); return; }
-        error.textContent = 'L’envoi en ligne n’est pas encore disponible. Écrivez-nous à contact@savefuture.org.';
+        error.textContent = 'L’envoi en ligne n’est pas encore disponible. Écrivez-nous à savefuture24@gmail.com.';
         return;
       }
       submit.disabled = true;
@@ -329,7 +337,7 @@
         .then(function (r) { if (!r.ok) throw new Error(); done(); })
         .catch(function () {
           submit.disabled = false;
-          error.textContent = 'L’envoi a échoué. Veuillez réessayer ou nous écrire à contact@savefuture.org.';
+          error.textContent = 'L’envoi a échoué. Veuillez réessayer ou nous écrire à savefuture24@gmail.com.';
         });
     });
   });

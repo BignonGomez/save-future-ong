@@ -12,7 +12,6 @@ Chaque fichier source commence par un bloc de métadonnées JSON :
   <!--META { "title": "...", "description": "...", "nav": "apropos", ... } -->
 
 Jetons disponibles dans les contenus :
-  {{HEADER}}            en-tête du site (page d'accueil uniquement)
   {{DON_FORM}}          formulaire de don (_src/partials/don-form.html)
   {{ARTICLES_LATEST}}   3 dernières actualités (cartes)
   {{ARTICLES_ALL}}      toutes les actualités (cartes filtrables)
@@ -38,9 +37,10 @@ SITE = {
     "full_name": "Save Future ONG",
     # URL publique du site (avec / final). À changer lors du passage sur le domaine définitif.
     "url": "https://bignongomez.github.io/save-future-ong/",
-    "email": "contact@savefuture.org",
-    "phone": "[+000 00 00 00 00]",
-    "address": "[Adresse du siège], [Ville], [Pays]",
+    "email": "savefuture24@gmail.com",
+    "phone": "+229 01 96 49 60 70",
+    "phone_link": "+2290196496070",
+    "address": "Abomey-Calavi, Bénin",
     # True = version de validation : pages non indexées par les moteurs de recherche.
     "maquette": True,
 }
@@ -158,7 +158,8 @@ def render_header(active):
         items.append(
             f'<li class="nav__item"{cur}><button class="nav__link" type="button" aria-expanded="false" '
             f'aria-controls="{sid}">{n["label"]} {CHEVRON}</button><ul class="submenu" id="{sid}">{links}</ul></li>')
-    return f'''<header class="site-header">
+    return f'''<header class="site-header" data-site-header>
+     <div class="site-header__inner">
       <a class="site-header__logo" href="index.html" aria-label="Save Future – Accueil">
         <img src="assets/img/logo-save-future.png" width="282" height="187" alt="Save Future – Save the next Generation">
       </a>
@@ -171,12 +172,13 @@ def render_header(active):
             {"".join(items)}
           </ul>
         </nav>
-        <a class="btn btn--white give-btn" href="don.html">Faire un don {CHEVRON}</a>
+        <a class="btn btn--navy give-btn" href="don.html">Faire un don {CHEVRON}</a>
         <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-principale" data-menu-open>
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
         </button>
       </div>
-      <div class="nav-backdrop" hidden data-menu-close></div>
+     </div>
+     <div class="nav-backdrop" hidden data-menu-close></div>
     </header>'''
 
 
@@ -197,7 +199,6 @@ def render_page_hero(meta, active):
     extra = hero.get("meta", "")
     return f'''<section class="page-hero" aria-labelledby="page-title">
     {img}
-    {render_header(active)}
     <div class="page-hero__inner">
       <nav class="breadcrumb" aria-label="Fil d’Ariane"><ol>{crumb_html}</ol></nav>
       <div class="page-hero__copy">
@@ -241,6 +242,11 @@ def render_footer():
     <div class="container footer-top">
       <div>
         <img class="footer-top__logo" src="assets/img/logo-save-future.png" width="282" height="187" loading="lazy" alt="Save Future">
+        <address class="footer-contact">
+          <span>ONG béninoise · {SITE["address"]}</span>
+          <a href="mailto:{SITE["email"]}">{SITE["email"]}</a>
+          <a href="tel:{SITE["phone_link"]}">{SITE["phone"]}</a>
+        </address>
         <ul class="socials">{socials}</ul>
       </div>
       <div class="footer-cols">
@@ -356,7 +362,11 @@ def render_page(meta, body, active):
             "@context": "https://schema.org", "@type": "NGO", "name": SITE["name"],
             "alternateName": SITE["full_name"], "slogan": "Save the next Generation", "url": SITE["url"],
             "logo": SITE["url"] + "assets/img/logo-save-future.png", "email": SITE["email"],
-            "description": "Protection de l’environnement, développement durable et autonomisation des communautés."},
+            "telephone": SITE["phone_link"],
+            "address": {"@type": "PostalAddress", "addressLocality": "Abomey-Calavi", "addressCountry": "BJ"},
+            "areaServed": "Bénin",
+            "knowsAbout": ["Environnement et conservation", "Développement communautaire", "Autonomisation des femmes", "Écotourisme", "Énergies propres"],
+            "description": "ONG béninoise à but non lucratif engagée en faveur de la protection de l’environnement, du développement durable et de l’autonomisation des communautés."},
             ensure_ascii=False) + "</script>"
     if meta.get("type") == "article":
         jsonld = '\n  <script type="application/ld+json">' + json.dumps({
@@ -366,9 +376,10 @@ def render_page(meta, body, active):
             "publisher": {"@type": "Organization", "name": SITE["name"]}}, ensure_ascii=False) + "</script>"
 
     if meta["slug"] == "index":
-        content = body.replace("{{HEADER}}", render_header(active))
+        content = render_header(active) + "\n\n" + body
     else:
-        content = render_page_hero(meta, active) + "\n\n  <main id=\"contenu\" tabindex=\"-1\">\n" + body + "\n  </main>"
+        content = (render_header(active) + "\n\n  " + render_page_hero(meta, active) +
+                   "\n\n  <main id=\"contenu\" tabindex=\"-1\">\n" + body + "\n  </main>")
 
     return f'''<!DOCTYPE html>
 <html lang="fr">
