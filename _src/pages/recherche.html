@@ -1,0 +1,17 @@
+<!--META {
+  "title": "Recherche",
+  "description": "Rechercher sur le site de Save Future.",
+  "nav": "",
+  "hero": { "title": "Rechercher sur le site", "image": "hero", "position": "right top", "crumb": "Recherche" }
+} -->
+    <section aria-label="Résultats de recherche">
+      <div class="container">
+        <form class="search-page" role="search" action="recherche.html" method="get">
+          <label class="visually-hidden" for="q">Termes recherchés</label>
+          <input id="q" type="search" name="q" placeholder="Ex. reboisement, bénévolat, climat…" data-search-input>
+          <button type="submit">Rechercher</button>
+        </form>
+        <p class="text" role="status" data-search-status></p>
+        <ol class="results" data-search-results></ol>
+      </div>
+    </section>

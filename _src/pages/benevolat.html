@@ -1,0 +1,63 @@
+<!--META {
+  "title": "Devenir bénévole",
+  "description": "Rejoignez les bénévoles de Save Future : reboisement, sensibilisation, éducation, événements, compétences. Inscrivez-vous en ligne.",
+  "nav": "agir",
+  "breadcrumb": [["agir.html", "Agir"]],
+  "hero": { "eyebrow": "Agir", "title": "Devenir bénévole",
+            "lead": "Quelques heures par mois ou un engagement régulier : votre temps et vos compétences sont précieux pour la nature.",
+            "image": "enfants-pancarte", "position": "center 20%" }
+} -->
+    <section aria-labelledby="t-missions">
+      <div class="container">
+        <div class="two-col" style="align-items: start">
+          <div>
+            <h2 class="big-title" id="t-missions">Nos missions bénévoles</h2>
+            <p class="text">Que vous soyez étudiant·e, salarié·e, retraité·e ou simplement curieux·se, il y a une mission faite pour vous.</p>
+            <ul class="list-check">
+              <li><strong>Terrain</strong> : reboisement, nettoyage, entretien des pépinières</li>
+              <li><strong>Sensibilisation</strong> : animations dans les écoles, les marchés et les quartiers</li>
+              <li><strong>Événements</strong> : organisation de journées et de collectes</li>
+              <li><strong>Compétences</strong> : communication, photo/vidéo, informatique, gestion, traduction</li>
+            </ul>
+            <h3 class="title-cond">Comment ça se passe ?</h3>
+            <ol class="list-steps text" style="padding-left:20px; line-height:1.7">
+              <li>Vous remplissez le formulaire d’inscription.</li>
+              <li>Notre coordinateur·rice du bénévolat vous recontacte sous 7 jours.</li>
+              <li>Vous participez à une session d’accueil, puis à votre première mission.</li>
+            </ol>
+          </div>
+          <div class="form-card">
+            <h2 class="title-cond" style="margin-top:0">Je m’inscris</h2>
+            <p class="req-note">Les champs marqués d’un * sont obligatoires.</p>
+            <form data-form="benevolat" novalidate>
+              <div class="form-grid">
+                <label class="form-field">Prénom *<input class="input" name="prenom" autocomplete="given-name" required></label>
+                <label class="form-field">Nom *<input class="input" name="nom" autocomplete="family-name" required></label>
+                <label class="form-field">Adresse e-mail *<input class="input" type="email" name="email" autocomplete="email" required></label>
+                <label class="form-field">Téléphone<input class="input" type="tel" name="telephone" autocomplete="tel"></label>
+                <label class="form-field full">Ville / localité *<input class="input" name="ville" autocomplete="address-level2" required></label>
+              </div>
+              <fieldset class="checkbox-group">
+                <legend>Missions qui vous intéressent</legend>
+                <label><input type="checkbox" name="missions" value="terrain">Terrain</label>
+                <label><input type="checkbox" name="missions" value="sensibilisation">Sensibilisation</label>
+                <label><input type="checkbox" name="missions" value="evenements">Événements</label>
+                <label><input type="checkbox" name="missions" value="competences">Compétences</label>
+              </fieldset>
+              <label class="form-field">Disponibilités
+                <select class="input" name="disponibilites">
+                  <option value="">— Choisir —</option>
+                  <option>Ponctuellement</option><option>Quelques heures par mois</option>
+                  <option>Chaque semaine</option><option>Week-ends uniquement</option>
+                </select>
+              </label>
+              <label class="form-field">Message<textarea class="input" name="message" rows="4" placeholder="Parlez-nous de vous et de vos motivations"></textarea></label>
+              <label class="consent"><input type="checkbox" name="rgpd" required><span>J’accepte que Save Future utilise ces informations pour me recontacter au sujet du bénévolat. <a href="confidentialite.html">Politique de confidentialité</a> *</span></label>
+              <p class="form-error" role="alert" data-error></p>
+              <button class="btn btn--navy btn--md" type="submit">Envoyer ma candidature</button>
+              <p class="form-success" role="status" data-success>Merci ! Votre candidature a bien été envoyée. Nous vous recontactons très vite.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>

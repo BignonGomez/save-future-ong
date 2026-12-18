@@ -1,0 +1,25 @@
+<!--META {
+  "title": "Actualités",
+  "description": "Actualités, analyses et conseils de Save Future sur la biodiversité, le climat, le développement durable et les communautés.",
+  "nav": "actualites",
+  "hero": { "eyebrow": "Actualités", "title": "Actualités et commentaires",
+            "lead": "Nos actions sur le terrain, nos analyses et nos conseils pour agir au quotidien.",
+            "image": "climat-mobilisation", "position": "center 40%", "crumb": "Actualités" }
+} -->
+    <section aria-label="Liste des actualités">
+      <div class="container">
+        <div class="filters" role="group" aria-label="Filtrer par thème" data-filter-group="articles">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Toutes</button>
+          <button type="button" class="filter-btn" data-filter="biodiversite" aria-pressed="false">Biodiversité</button>
+          <button type="button" class="filter-btn" data-filter="developpement-durable" aria-pressed="false">Développement durable</button>
+          <button type="button" class="filter-btn" data-filter="communautes" aria-pressed="false">Communautés</button>
+          <button type="button" class="filter-btn" data-filter="education" aria-pressed="false">Éducation</button>
+          <button type="button" class="filter-btn" data-filter="climat" aria-pressed="false">Climat</button>
+          <button type="button" class="filter-btn" data-filter="plaidoyer" aria-pressed="false">Plaidoyer</button>
+        </div>
+        <div class="grid-3" data-filter-list="articles">
+          {{ARTICLES_ALL}}
+        </div>
+        <p class="filter-empty" data-filter-empty="articles">Aucun article dans cette catégorie pour le moment.</p>
+      </div>
+    </section>

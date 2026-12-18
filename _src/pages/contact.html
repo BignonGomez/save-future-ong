@@ -1,0 +1,58 @@
+<!--META {
+  "title": "Contact",
+  "description": "Contactez Save Future : questions, partenariats, presse, bénévolat. Formulaire de contact et coordonnées.",
+  "nav": "apropos",
+  "breadcrumb": [["a-propos.html", "À propos"]],
+  "hero": { "eyebrow": "Contact", "title": "Nous contacter",
+            "lead": "Une question, une idée de partenariat, une demande presse ? Écrivez-nous, nous vous répondons rapidement.",
+            "image": "montagne-foret", "position": "center 55%", "crumb": "Contact" }
+} -->
+    <section aria-label="Formulaire et coordonnées">
+      <div class="container">
+        <div class="two-col" style="align-items: start">
+          <div class="form-card">
+            <h2 class="title-cond" style="margin-top:0">Envoyer un message</h2>
+            <p class="req-note">Les champs marqués d’un * sont obligatoires.</p>
+            <form data-form="contact" novalidate>
+              <div class="form-grid">
+                <label class="form-field">Prénom et nom *<input class="input" name="nom" autocomplete="name" required></label>
+                <label class="form-field">Adresse e-mail *<input class="input" type="email" name="email" autocomplete="email" required></label>
+                <label class="form-field full">Sujet *
+                  <select class="input" name="sujet" required>
+                    <option value="">— Choisir un sujet —</option>
+                    <option value="information">Demande d’information</option>
+                    <option value="partenariat">Partenariat / mécénat</option>
+                    <option value="don">Don et reçus</option>
+                    <option value="benevolat">Bénévolat</option>
+                    <option value="presse">Presse et médias</option>
+                    <option value="autre">Autre</option>
+                  </select>
+                </label>
+                <label class="form-field full">Message *<textarea class="input" name="message" rows="6" required></textarea></label>
+              </div>
+              <label class="consent"><input type="checkbox" name="rgpd" required><span>J’accepte que Save Future utilise ces informations pour répondre à ma demande. <a href="confidentialite.html">Politique de confidentialité</a> *</span></label>
+              <p class="form-error" role="alert" data-error></p>
+              <button class="btn btn--navy btn--md" type="submit">Envoyer</button>
+              <p class="form-success" role="status" data-success>Merci ! Votre message a bien été envoyé. Nous vous répondons sous 48 h ouvrées.</p>
+            </form>
+          </div>
+          <div>
+            <h2 class="big-title">Nos coordonnées</h2>
+            <ul class="info-list">
+              <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><div><strong>Siège</strong>[Adresse du siège], [Ville], [Pays]</div></li>
+              <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z" opacity="0"/><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg><div><strong>E-mail</strong><a href="mailto:contact@savefuture.org">contact@savefuture.org</a></div></li>
+              <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg><div><strong>Téléphone</strong>[+000 00 00 00 00]</div></li>
+              <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><div><strong>Horaires</strong>Du lundi au vendredi, de 8 h à 17 h</div></li>
+            </ul>
+            <div class="embed" data-embed data-consent-category="external" data-src="https://www.openstreetmap.org/export/embed.html?bbox=-20%2C-35%2C52%2C38&amp;layer=mapnik">
+              <div class="embed__placeholder">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0d4a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4-7 4z"/><path d="M8 2v16M16 6v16"/></svg>
+                <p>Cette carte est fournie par OpenStreetMap, un service externe. Pour l’afficher, vous devez accepter les contenus externes.</p>
+                <button type="button" class="btn btn--navy btn--sm" data-embed-accept>Afficher la carte</button>
+              </div>
+            </div>
+            <p class="text text--sm" style="margin-top:8px">[Carte à centrer sur l’adresse du siège une fois celle-ci communiquée.]</p>
+          </div>
+        </div>
+      </div>
+    </section>
