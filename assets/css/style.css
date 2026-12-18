@@ -9,8 +9,10 @@
   --blue: #0d4a8f;
   --blue-link: #0b5cad;
   --blue-soft: #d9e8fb;
-  --lime: #DDF247;
-  --lime-hover: #cfe73a;
+  /* Vert du logo Save Future (remplace l'ancien jaune-vert #DDF247) */
+  --lime: #6BD72E;
+  --lime-hover: #5CC422;
+  --green-dark: #23751A; /* version foncée, lisible en texte sur fond clair */
   --sand: #FBF3EA;
   --sand-hover: #f1e4d3;
   --ink: #111;

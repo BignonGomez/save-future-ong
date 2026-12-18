@@ -75,7 +75,7 @@
 .cta-band__actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* Encadré « à compléter » (maquette) */
-.notice { margin: 0 0 24px; padding: 14px 18px; border-left: 4px solid #e0a400; background: #fff8e1; color: #5d4500; font-size: 16px; line-height: 1.5; }
+.notice { margin: 0 0 24px; padding: 14px 18px; border-left: 4px solid var(--lime); background: #eefbe6; color: #1d4d15; font-size: 16px; line-height: 1.5; }
 
 /* ---------- Équipe ---------- */
 .team-card { text-align: center; }
@@ -246,7 +246,7 @@ textarea.input { min-height: 150px; resize: vertical; line-height: 1.5; }
 .footer-links button:hover { text-decoration: none; }
 
 /* ---------- 404 ---------- */
-.error-code { margin: 0; font-family: var(--font-cond); font-weight: 700; font-size: 120px; line-height: 1; color: var(--lime); }
+.error-code { margin: 0; font-family: var(--font-cond); font-weight: 700; font-size: 120px; line-height: 1; color: var(--green-dark); }
 
 /* ==========================================================================
    BANDEAU ET PRÉFÉRENCES COOKIES
