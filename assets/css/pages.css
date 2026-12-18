@@ -320,7 +320,6 @@ textarea.input { min-height: 150px; resize: vertical; line-height: 1.5; }
   .two-col { grid-template-columns: 1fr; gap: 28px; }
   .two-col--reverse > :first-child { order: 0; }
   .impact { grid-template-columns: 1fr; }
-  .nav :focus-visible { outline-color: var(--lime); }
 }
 @media (max-width: 700px) {
   .big-title { font-size: 38px; }
@@ -337,5 +336,6 @@ textarea.input { min-height: 150px; resize: vertical; line-height: 1.5; }
   .error-code { font-size: 84px; }
 }
 
+@media (max-width: 1180px) { .nav :focus-visible { outline-color: var(--lime); } }
 /* Rubrique active du menu */
-.nav__item[data-active] > .nav__link { text-decoration: underline; text-decoration-color: var(--lime); text-decoration-thickness: 3px; text-underline-offset: 8px; }
+.nav__item[data-active] > .nav__link { text-decoration: underline; text-decoration-color: var(--lime); text-decoration-thickness: 4px; text-underline-offset: 10px; }

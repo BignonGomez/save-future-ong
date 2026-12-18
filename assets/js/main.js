@@ -46,7 +46,7 @@
   var nav = $('#nav-principale');
   var openBtn = $('[data-menu-open]');
   var backdrop = $('.nav-backdrop');
-  var mqMobile = window.matchMedia('(max-width: 900px)');
+  var mqMobile = window.matchMedia('(max-width: 1180px)');
 
   if (nav && openBtn) {
     var closeSubmenus = function (except) {
