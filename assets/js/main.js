@@ -98,6 +98,33 @@
     mqMobile.addEventListener('change', function () { setMenu(false); });
   }
 
+  // Menu fixé en haut (fond bleu) dès qu'on a défilé au-delà de sa hauteur
+  var siteHeader = $('[data-site-header]');
+  if (siteHeader) {
+    var headerH = 0;
+    var measure = function () {
+      if (siteHeader.classList.contains('is-fixed')) return;
+      headerH = siteHeader.offsetHeight;
+      document.documentElement.style.setProperty('--header-h', headerH + 'px');
+    };
+    var onScroll = function () {
+      var fixed = window.scrollY > headerH;
+      if (fixed !== siteHeader.classList.contains('is-fixed')) {
+        siteHeader.classList.toggle('is-fixed', fixed);
+        if (!fixed) measure();
+      }
+    };
+    measure();
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', function () {
+      var was = siteHeader.classList.contains('is-fixed');
+      siteHeader.classList.remove('is-fixed'); measure();
+      siteHeader.classList.toggle('is-fixed', was); onScroll();
+    });
+    window.addEventListener('load', function () { if (!siteHeader.classList.contains('is-fixed')) measure(); });
+  }
+
   /* ======================================================================
      2. CARROUSEL
      ====================================================================== */

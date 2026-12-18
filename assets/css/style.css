@@ -29,7 +29,7 @@
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 100px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 body { margin: 0; font-family: var(--font-body); color: var(--ink); background: var(--white); line-height: 1.4; }
 img { max-width: 100%; display: block; }
@@ -96,8 +96,22 @@ button { cursor: pointer; }
   background: linear-gradient(90deg, rgba(3,31,63,.78) 0%, rgba(3,31,63,.35) 100%);
 }
 
-/* Menu posé sur la photo, souligné d'un fin trait blanc qui le sépare du contenu du bandeau */
-.site-header { position: relative; z-index: 10; color: var(--white); }
+/* Menu posé sur la photo, souligné d'un fin trait blanc qui le sépare du contenu du bandeau.
+   Au défilement, il reste fixé en haut de l'écran sur fond bleu marine (classe is-fixed). */
+.site-header { position: absolute; top: 0; left: 0; right: 0; z-index: 100; color: var(--white); }
+.hero, .page-hero { padding-top: var(--header-h, 128px); }
+.site-header.is-fixed {
+  position: fixed; background: var(--navy);
+  box-shadow: 0 6px 20px rgba(3,31,63,.35);
+  animation: header-in .25s ease-out;
+}
+.site-header.is-fixed .site-header__inner { padding-top: 6px; padding-bottom: 6px; }
+.site-header.is-fixed .site-header__inner::after { left: 0; right: 0; background: rgba(255,255,255,.35); }
+.site-header.is-fixed .site-header__logo img { height: 72px; }
+@keyframes header-in { from { top: -110px; } to { top: 0; } }
+@media (prefers-reduced-motion: reduce) { .site-header.is-fixed { animation: none; } }
+@media (max-width: 900px) { .site-header.is-fixed .site-header__logo img { height: 58px; } }
+@media (max-width: 420px) { .site-header.is-fixed .site-header__logo img { height: 50px; } }
 .site-header__inner::after {
   content: ""; position: absolute; left: var(--pad-x); right: var(--pad-x); bottom: 0;
   height: 1px; background: rgba(255,255,255,.75);
