@@ -551,7 +551,7 @@
       // Décalage en cascade entre éléments voisins (cartes d'une même grille)
       var sibs = el.parentElement ? Array.prototype.filter.call(el.parentElement.children, function (c) { return c.matches(revealSel); }) : [];
       var i = sibs.indexOf(el);
-      if (i > 0) el.style.setProperty('--reveal-delay', Math.min(i, 5) * 0.1 + 's');
+      if (i > 0) el.style.setProperty('--reveal-delay', Math.min(i, 4) * 0.05 + 's');
     });
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
